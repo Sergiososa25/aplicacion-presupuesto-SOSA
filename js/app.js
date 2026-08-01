@@ -22,3 +22,24 @@ const totalEgresos = () => {
     }
     return totalEgreso;
 };
+const formatoMoneda = (valor) => {
+    return valor.toLocaleString('es-MX', { style: 'currency', currency: 'MXN', minimumFractionDigits: 2 });
+};
+
+const formatoPorcentaje = (valor) => {
+    return valor.toLocaleString('es-MX', { style: 'percent', minimumFractionDigits: 2 });
+};
+const cargarCabecero = () => {
+    let presupuesto = totalIngresos() - totalEgresos();
+    let porcentajeEgreso = totalEgresos() / totalIngresos();
+    
+    document.querySelector('.presupuesto_valor').innerHTML = formatoMoneda(presupuesto);
+    document.querySelector('.presupuesto_ingreso--valor').innerHTML = formatoMoneda(totalIngresos());
+    document.querySelector('.presupuesto_egreso--valor').innerHTML = formatoMoneda(totalEgresos());
+    document.querySelector('.presupuesto_egreso--porcentaje').innerHTML = formatoPorcentaje(porcentajeEgreso);
+};
+const cargarApp = () => {
+    cargarCabecero();
+};
+
+cargarApp();
